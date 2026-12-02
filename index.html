@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04:04 — ROOM 404</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/zoom_clock.png">
+<style>:root{--bg:#140C0B;--wall:#2B1A16;--carpet:#6B1D1F;--paper:#EFE3CF;--dim:#9C8A78;--lamp:#E8B860;--led:#FF3030;--uv:#B58CFF;--px:4px;--bar:72px;--sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;}*{box-sizing:border-box;margin:0;padding:0;}html{scroll-snap-type:y proximity;scroll-behavior:smooth;}body{background:var(--bg);color:var(--paper);font-family:"Galmuri11",monospace;font-size:12px;line-height:1.8;-webkit-font-smoothing:none;overflow-x:hidden;}body.locked{overflow:hidden;}img{image-rendering:pixelated;display:block;-webkit-user-drag:none;user-select:none;}.curtains img,.mirror-box img{pointer-events:none;}button{font-family:inherit;}section{min-height:100vh;scroll-snap-align:start;position:relative;padding:80px 48px calc(var(--bar) + 48px);display:flex;flex-direction:column;justify-content:center;}.wrap{width:100%;max-width:1120px;margin:0 auto;}.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}.loc{display:inline-block;font-size:12px;color:var(--dim);border-bottom:var(--px) solid var(--carpet);padding-bottom:4px;margin-bottom:16px;}h2{font-size:36px;font-weight:700;line-height:1.35;margin-bottom:32px;}.hint{font-family:var(--sans);font-size:14px;color:var(--dim);margin-top:16px;}.rise{opacity:0;transform:translateY(16px);transition:opacity .5s steps(4),transform .5s steps(4);}.rise.in{opacity:1;transform:none;}.talk{background:#1A100E;padding:18px 24px 24px;position:relative;border:var(--px) solid var(--paper);box-shadow:inset 0 0 0 var(--px) #1A100E,inset 0 0 0 calc(var(--px) * 2) #5A4436;min-height:104px;font-size:24px;line-height:1.5;}.talk .who{font-size:12px;color:var(--lamp);margin-bottom:4px;min-height:20px;}.talk .more{position:absolute;right:16px;bottom:10px;font-size:12px;animation:bob .8s steps(2) infinite;}@keyframes bob{50%{transform:translateY(3px);}}.frame{border:var(--px) solid #0B0606;outline:var(--px) solid #5A4436;position:relative;background:#0B0606;overflow:hidden;}.btn{display:inline-block;white-space:nowrap;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer;border:0;letter-spacing:.04em;background:var(--led);color:#FFF4E0;padding:10px 24px 14px;box-shadow:inset 0 -6px 0 #9A1414,0 0 0 var(--px) #0B0606;}.btn:hover{background:#FF4A4A;}.btn:active{box-shadow:inset 0 6px 0 #9A1414,0 0 0 var(--px) #0B0606;padding:14px 24px 10px;}#boot{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;cursor:pointer;transition:opacity .8s steps(6);}#boot .t{font-size:96px;font-weight:700;color:var(--led);letter-spacing:.05em;}#boot .t span{animation:blink 1s steps(1) infinite;}#boot .s{font-size:12px;color:var(--dim);animation:blink 1.4s steps(1) infinite;}@keyframes blink{50%{opacity:0;}}#boot.off{opacity:0;pointer-events:none;}#noise{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:0;background:url("https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/fx_noise.png") repeat;background-size:256px;mix-blend-mode:screen;}#noise.on{animation:noise .5s steps(5) 1;}@keyframes noise{0%,100%{opacity:0;}20%{opacity:.5;background-position:0 0;}40%{opacity:.2;background-position:40px 80px;}60%{opacity:.45;background-position:90px 20px;}}#sound{position:fixed;left:20px;top:20px;z-index:40;background:rgba(11,6,6,.7);border:0;padding:8px 12px 8px 8px;cursor:pointer;display:flex;align-items:center;gap:8px;color:var(--dim);font-size:12px;}#sound img{width:32px;height:32px;}#sound.mute img{opacity:.4;}#top{background:radial-gradient(ellipse at 75% 40%,#2B1A16 0%,var(--bg) 60%);}.hero{display:grid;grid-template-columns:1fr auto;gap:72px;align-items:center;}.title-clock{width:476px;max-width:100%;}.title-clock.glitch{animation:glitch .36s steps(3) 1;}@keyframes glitch{33%{transform:translate(-8px,0);clip-path:inset(10% 0 45% 0);filter:hue-rotate(80deg);}66%{transform:translate(8px,4px);clip-path:inset(50% 0 5% 0);}}.sub{font-size:12px;color:var(--dim);margin:24px 0 28px;letter-spacing:.08em;}.hero .talk{max-width:476px;margin-bottom:32px;}.hero-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;}.hero-actions .now{font-family:var(--sans);font-size:13px;color:var(--dim);}.corridor img{height:min(688px,calc(100vh - var(--bar) - 140px));width:auto;}.corridor{transition:transform .1s linear;}.scroll-down{position:absolute;left:50%;bottom:calc(var(--bar) + 20px);transform:translateX(-50%);font-size:12px;color:var(--dim);animation:bob 1s steps(2) infinite;}#room{background:var(--wall);}.room-view{justify-self:start;width:fit-content;}.room-view img.wall{height:min(688px,calc(100vh - var(--bar) - 140px));width:auto;}.room-view .arrow{position:absolute;top:50%;width:44px;height:64px;margin-top:-32px;z-index:3;border:0;cursor:pointer;background:rgba(11,6,6,.75);color:var(--paper);font-size:20px;}.room-view .arrow:hover{color:var(--lamp);}.room-view .l{left:0;}.room-view .r{right:0;}.curtains{position:absolute;left:8.3%;top:7%;width:83.4%;height:59.3%;display:none;z-index:2;touch-action:none;cursor:ew-resize;}.curtains img{position:absolute;top:0;height:100%;width:50%;transition:transform .25s steps(4);}.curtains .cl{left:0;transform-origin:left;}.curtains .cr{right:0;transform-origin:right;}.walls{display:flex;gap:8px;margin-bottom:20px;}.walls button{background:none;border:var(--px) solid transparent;padding:0;cursor:pointer;}.walls button img{width:60px;height:86px;opacity:.45;}.walls button.on{border-color:var(--paper);}.walls button.on img{opacity:1;}#mirror{background:#0D0809;}.mirror-box{width:288px;height:456px;justify-self:center;touch-action:none;cursor:none;user-select:none;-webkit-user-select:none;}.mirror-box img{position:absolute;inset:0;width:100%;height:100%;}.mirror-box .uvtext{opacity:0;-webkit-mask-image:radial-gradient(circle var(--r,0px) at var(--x,50%) var(--y,50%),#000 60%,transparent 100%);mask-image:radial-gradient(circle var(--r,0px) at var(--x,50%) var(--y,50%),#000 60%,transparent 100%);}.mirror-box.lit .uvtext{opacity:1;}.mirror-box.done .uvtext{-webkit-mask-image:none;mask-image:none;opacity:1;}.mirror-box .glow{position:absolute;width:140px;height:140px;margin:-70px 0 0 -70px;pointer-events:none;display:none;background:radial-gradient(circle,rgba(181,140,255,.35) 0%,rgba(181,140,255,0) 70%);mix-blend-mode:screen;}.mirror-box.lit .glow{display:block;}.mirror-box .torch{position:absolute;width:48px;height:48px;pointer-events:none;display:none;margin:12px 0 0 12px;}.mirror-box:hover .torch{display:block;}.meter{height:12px;border:var(--px) solid #3A2A44;margin-top:24px;max-width:288px;}.meter i{display:block;height:100%;width:0;background:var(--uv);}.controls{display:grid;grid-template-columns:repeat(4,1fr);border-top:var(--px) solid var(--wall);}.controls>div{padding:32px 24px 0 0;}.controls .item{height:72px;display:flex;align-items:flex-end;margin-bottom:16px;}.controls b{display:block;font-size:24px;margin-bottom:8px;}.controls p{font-family:var(--sans);font-size:15px;color:var(--dim);line-height:1.6;}#keypad{background:var(--wall);}.pad{background:#1C1D22;padding:20px;border:var(--px) solid #0B0606;outline:var(--px) solid #4A4B55;width:360px;justify-self:center;}.lcd{background:#0B1410;color:#7CFF9B;font-size:48px;text-align:right;padding:4px 16px;margin-bottom:16px;min-height:72px;letter-spacing:.15em;border:var(--px) solid #000;}.lcd.err{color:var(--led);}.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}.keys button{font-size:24px;font-weight:700;padding:6px 0;background:#3A3B44;color:var(--paper);border:0;cursor:pointer;box-shadow:inset 0 -6px 0 #24252B;}.keys button:active,.keys button.hit{box-shadow:inset 0 6px 0 #24252B;background:#4A4B55;}.pad-msg{font-family:var(--sans);font-size:14px;color:var(--dim);margin-top:16px;min-height:26px;}#hall{padding-left:0;padding-right:0;overflow:hidden;background:#0E0807;}#hall .wrap{width:calc(100% - 96px);}.doors{display:flex;gap:72px;padding:32px 0 0;will-change:transform;}.doors .door{flex:none;text-align:center;}.doors .door img{width:128px;height:352px;}.doors .door span{display:block;font-size:12px;color:var(--dim);margin-top:8px;}.doors .door.me img{outline:var(--px) solid var(--lamp);}.carpet{height:24px;background:repeating-linear-gradient(90deg,var(--carpet) 0 16px,#5A1618 16px 32px);}.chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}.chapters .card{cursor:pointer;}.chapters .pic{overflow:hidden;margin-bottom:16px;aspect-ratio:240 / 344;}.chapters img{width:100%;height:100%;object-fit:cover;transition:transform .3s steps(3),filter .3s steps(3);}.chapters .card:hover img{transform:scale(1.06);}.chapters .locked img{filter:brightness(.3) grayscale(.6);}.chapters .locked:hover img{filter:brightness(.5) grayscale(.2);}.chapters .no{font-size:12px;color:var(--dim);}.chapters .name{font-size:24px;font-weight:700;}#ending{background:#0B0606;}.endings{display:grid;grid-template-columns:1fr 1fr;gap:56px;}.endings .pic{height:280px;margin-bottom:24px;}.endings .pic img{width:100%;height:100%;object-fit:contain;}.endings .pic.b img{object-fit:cover;object-position:center 40%;filter:brightness(.55);transition:filter 1.2s steps(6);}.endings .pic.b:hover img{filter:brightness(1);}.endings .rec{position:absolute;left:16px;top:12px;color:var(--led);font-size:12px;animation:blink 1s steps(1) infinite;}.endings .camtime{position:absolute;right:16px;top:12px;color:#7CFF9B;font-size:12px;}.endings b{display:block;font-size:24px;margin-bottom:4px;}.endings p{font-family:var(--sans);font-size:15px;color:var(--dim);}#call{min-height:80vh;}.phone{background:none;border:0;cursor:pointer;padding:24px;justify-self:center;}.phone img{width:176px;height:112px;}.phone.ring img{animation:ring .12s steps(2) infinite;}@keyframes ring{50%{transform:translate(-4px,-2px) rotate(-3deg);}}.phone-col{display:flex;flex-direction:column;align-items:center;}.phone-label{text-align:center;font-size:12px;color:var(--dim);}.credit{margin-top:56px;font-family:var(--sans);font-size:13px;color:var(--dim);}.ticks{position:fixed;right:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:20;}.ticks a{display:block;width:8px;height:8px;background:#5A4436;position:relative;}.ticks a.on{background:var(--paper);}.ticks a::after{content:attr(data-name);position:absolute;right:18px;top:-6px;white-space:nowrap;font-size:12px;color:var(--paper);background:#0B0606;padding:0 6px;display:none;}.ticks a:hover::after{display:block;}.bar{position:fixed;left:0;right:0;bottom:0;height:var(--bar);z-index:30;display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:#0B0606;border-top:var(--px) solid var(--carpet);}.bar .name{display:flex;align-items:center;gap:12px;font-size:12px;}.bar .name img{width:60px;height:30px;}.bar .time{font-size:12px;color:var(--dim);margin-left:8px;}.progress{position:fixed;left:0;bottom:calc(var(--bar) - 0px);height:var(--px);background:var(--lamp);z-index:31;width:0;}@media (max-width:900px){h2{font-size:24px;}.talk{font-size:24px;}.room-view{justify-self:center;}html{scroll-snap-type:none;}section{min-height:auto;padding:72px 20px;}#top{min-height:100svh;padding-bottom:calc(var(--bar) + 40px);}.ticks,.scroll-down{display:none;}h2{font-size:24px;}.hero,.split{grid-template-columns:1fr;gap:40px;}.corridor{display:none;}.room-view{justify-self:center;}.room-view{justify-self:start;width:fit-content;}.room-view img.wall{height:auto;width:min(360px,86vw);}.controls{grid-template-columns:1fr 1fr;}.chapters{grid-template-columns:1fr 1fr;}.endings{grid-template-columns:1fr;gap:40px;}.pad{width:100%;max-width:360px;}#hall .wrap{width:calc(100% - 40px);}.doors{gap:40px;}.doors .door img{width:96px;height:264px;}.bar{padding:0 16px;}.bar .time{display:none;}#call{padding-bottom:calc(var(--bar) + 48px);}#sound span{display:none;}}</style>
+</head>
+<body class="locked">
+<div id="boot" role="button" aria-label="시작하기">
+<div class="t">04<span>:</span>04</div>
+<div class="s">화면을 눌러 시작</div>
+</div>
+<div id="noise"></div>
+<button id="sound" aria-label="소리 켜기/끄기"><img src="https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/icon_gear.png" alt=""><span id="soundLabel">소리 켜짐</span></button>
+<nav class="ticks" aria-label="섹션 이동">
+<a href="#top" data-name="처음"></a><a href="#room" data-name="방 404"></a><a href="#mirror" data-name="거울"></a>
+<a href="#controls" data-name="조작"></a><a href="#keypad" data-name="번호키"></a><a href="#hall" data-name="복도"></a>
+<a href="#chapters" data-name="챕터"></a><a href="#ending" data-name="결말"></a><a href="#call" data-name="전화"></a>
+</nav>
+<section id="top">
+<div class="wrap hero">
+<div>
+<img class="title-clock clk" id="clock" src="https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/zoom_clock.png" alt="04:04" width="476" height="240">
+<div class="sub">CHAPTER 1 · ROOM 404</div>
+<div class="talk"><div class="who">나</div><span id="first"></span><span class="more">▼</span></div>
+<div class="hero-actions">
+<a class="btn" href="https://esuvean.github.io/ROOM404/" target="_blank" rel="noopener">▶ 지금 플레이</a>
+<span class="now" id="now"></span>
+</div>
+</div>
+<div class="frame corridor" id="corridor"><img src="https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/corridor_persp.png" alt="끝이 보이지 않는 복도" width="480" height="688"></div>
+</div>
+<div class="scroll-down">▼ 아래로</div>
+</section>
+<section id="room">
+<div class="wrap split">
+<div class="frame room-view rise" id="roomView">
+<img class="wall" id="wallImg" src="https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/wall_bed.png" alt="방 404의 침대 쪽 벽" width="480" height="688">
+<div class="curtains" id="curtains"><img draggable="false" class="cl" src="https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/obj_curtain_l.png" alt=""><img draggable="false" class="cr" src="https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/obj_curtain_r.png" alt=""></div>
+<button class="arrow l" id="prev" aria-label="왼쪽으로 돌기">◀</button>
+<button class="arrow r" id="next" aria-label="오른쪽으로 돌기">▶</button>
+</div>
+<div class="rise">
+<div class="loc">ROOM 404</div>
+<h2>눈을 뜨니<br>모르는 방이었다</h2>
+<div class="walls" id="walls"></div>
+<div class="talk"><div class="who" id="wallWho"></div><span id="wallText"></span><span class="more">▼</span></div>
+<p class="hint" id="wallHint">◀ ▶ 를 누르거나 키보드 ← → 로 방을 돌아보세요.</p>
+</div>
+</div>
+</section>
+<section id="mirror">
+<div class="wrap split">
+<div class="rise">
+<div class="loc">ROOM 404 · 거울</div>
+<h2>거울은<br>거짓말하지 않는다</h2>
+<div class="talk"><div class="who">나</div><span id="mirrorText">특별한 건 보이지 않는다.</span><span class="more">▼</span></div>
+<div class="meter"><i id="meter"></i></div>
+<p class="hint">거울 위를 누른 채로 UV 손전등을 비춰 보세요.</p>
+</div>
+<div class="frame mirror-box rise" id="mirrorBox">
+<img src="https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/obj_mirror.png" alt="방 안의 거울">
+<img class="uvtext" src="https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/obj_uv_text.png" alt="">
+<div class="glow" id="glow"></div>
+<img class="torch" id="torch" src="https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/icon_uv.png" alt="">
+</div>
+</div>
+</section>
+<section id="controls">
+<div class="wrap">
+<div class="loc">HOW TO PLAY</div>
+<h2>손가락 하나로 네 가지</h2>
+<div class="controls">
+<div class="rise"><div class="item"><img src="https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/obj_switch_on.png" width="40" height="48" alt=""></div><b>탭</b><p>조사하고, 줍고, 스위치를 누른다.</p></div>
+<div class="rise"><div class="item"><img src="https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/obj_curtain_l.png" width="35" height="72" alt=""></div><b>스와이프</b><p>방의 다른 면으로 돌아서고, 커튼을 연다.</p></div>
+<div class="rise"><div class="item"><img src="https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/icon_key.png" width="64" height="64" alt=""></div><b>버튼</b><p>인벤토리에서 물건을 고르고, 번호키를 누른다.</p></div>
+<div class="rise"><div class="item"><img src="https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/icon_uv.png" width="64" height="64" alt=""></div><b>홀드</b><p>UV 손전등을 비춘 채 기다리면 숨은 글씨가 드러난다.</p></div>
+</div>
+</div>
+</section>
+<section id="keypad">
+<div class="wrap split">
+<div class="rise">
+<div class="loc">ROOM 404 · 출입문</div>
+<h2>문을 열려면<br>네 자리 번호가 필요하다</h2>
+<div class="talk"><div class="who">나</div>시계는 04:04에서 멈춰 있다.<span class="more">▼</span></div>
+<p class="hint">키보드 숫자로도 누를 수 있어요. 정답은 게임 안에 있습니다.</p>
+</div>
+<div class="pad rise">
+<div class="lcd" id="lcd">____</div>
+<div class="keys" id="keys"></div>
+<div class="pad-msg" id="padMsg"></div>
+</div>
+</div>
+</section>
+<section id="hall">
+<div class="wrap">
+<div class="loc">CORRIDOR</div>
+<h2>…옆방도 전부 404였다</h2>
+</div>
+<div class="doors" id="doors"></div>
+<div class="carpet"></div>
+</section>
+<section id="chapters">
+<div class="wrap">
+<div class="loc">CHAPTERS</div>
+<h2>문을 열어도 끝이 아니다</h2>
+<div class="chapters">
+<div class="card rise"><div class="pic"><img src="https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/wall_door.png" alt="" loading="lazy"></div><div class="no">CHAPTER 1</div><div class="name">ROOM 404</div></div>
+<div class="card rise"><div class="pic"><img src="https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/Ch2/bg_doors.png" alt="" loading="lazy"></div><div class="no">CHAPTER 2</div><div class="name">복도</div></div>
+<div class="card rise"><div class="pic"><img src="https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/Ch3/bg_hall.png" alt="" loading="lazy"></div><div class="no">CHAPTER 3</div><div class="name">OBSERVATION</div></div>
+<div class="card rise locked"><div class="pic"><img src="https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/Ch4/bg_reset.png" alt="" loading="lazy"></div><div class="no">FINAL CHAPTER</div><div class="name">WAKE UP</div></div>
+</div>
+</div>
+</section>
+<section id="ending">
+<div class="wrap">
+<div class="loc">ENDING</div>
+<h2>결말은 두 개</h2>
+<div class="endings">
+<div class="rise"><div class="frame pic"><img src="https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/Ch3/cam_room404.png" alt="" loading="lazy"><span class="rec">● REC</span><span class="camtime" id="camtime"></span></div><b>ENDING A</b><p>계속 지켜볼 것인가.</p></div>
+<div class="rise"><div class="frame pic b"><img src="https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/Ch4/end_sunrise.png" alt="" loading="lazy"></div><b>ENDING B</b><p>시계는 04:04를 넘어갈 수 있을까.</p></div>
+</div>
+<p class="hint" style="margin-top:32px">다른 결말을 보려고 처음부터 다시 할 필요는 없다.</p>
+</div>
+</section>
+<section id="call">
+<div class="wrap split">
+<div class="phone-col">
+<button class="phone ring" id="phone" aria-label="전화 받기"><img id="phoneImg" src="https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/obj_phone_ring.png" alt="울리는 전화기"></button>
+<p class="phone-label" id="phoneLabel">전화가 울린다. 눌러서 받기</p>
+</div>
+<div>
+<div class="loc">CALL</div>
+<h2>전화가 울린다</h2>
+<div class="talk"><div class="who" id="callWho">???</div><span id="callText">따르릉…</span><span class="more">▼</span></div>
+<p class="credit">기획 · 도트 그림 · 제작 — 이수빈<br>글꼴 Galmuri11 (SIL Open Font License) · Unity 6 WebGL</p>
+</div>
+</div>
+</section>
+<div class="progress" id="progress"></div>
+<div class="bar">
+<div class="name"><img class="clk" src="https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/zoom_clock.png" alt=""><span>ROOM 404</span><span class="time" id="stay">머문 시간 0:00</span></div>
+<a class="btn" href="https://esuvean.github.io/ROOM404/" target="_blank" rel="noopener">▶ 플레이</a>
+</div>
+<script>(() => {
+const src = new Image(); src.crossOrigin = "anonymous";
+src.onload = () => {
+const c = document.createElement("canvas"); c.width = 238; c.height = 120;
+const g = c.getContext("2d");
+g.drawImage(src, 0, 0, 184, 120, 0, 0, 184, 120);
+g.drawImage(src, 64, 0, 38, 120, 184, 0, 38, 120);
+g.save(); g.translate(238, 0); g.scale(-1, 1); g.drawImage(src, 0, 0, 16, 120, 0, 0, 16, 120); g.restore();
+for (let x = 16; x < 222; x += 36) g.drawImage(src, 20, 0, 36, 8, x, 0, 36, 8);
+g.drawImage(src, 57, 0, 104, 8, 67, 0, 104, 8);
+const url = c.toDataURL();
+document.querySelectorAll(".clk").forEach(i => i.src = url);
+};
+src.src = "https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/zoom_clock.png";
+})();
+let ac = null, soundOn = true;
+function beep(freq = 880, len = 0.05, type = "square", vol = 0.04) {
+if (!soundOn) return;
+try {
+ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+const o = ac.createOscillator(), g = ac.createGain();
+o.type = type; o.frequency.value = freq; g.gain.value = vol;
+o.connect(g); g.connect(ac.destination);
+g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + len);
+o.start(); o.stop(ac.currentTime + len);
+} catch (e) {}
+}
+const soundBtn = document.getElementById("sound");
+soundBtn.onclick = () => {
+soundOn = !soundOn; soundBtn.classList.toggle("mute", !soundOn);
+document.getElementById("soundLabel").textContent = soundOn ? "소리 켜짐" : "소리 꺼짐";
+beep(660);
+};
+const typers = new Map();
+function type(el, text, speed = 45, done) {
+clearInterval(typers.get(el)); el.textContent = ""; let i = 0;
+const t = setInterval(() => {
+el.textContent = text.slice(0, ++i);
+if (i % 2 && text[i - 1] !== " ") beep(520 + Math.random() * 80, 0.02, "square", 0.02);
+if (i >= text.length) { clearInterval(t); done && done(); }
+}, speed);
+typers.set(el, t);
+}
+const boot = document.getElementById("boot");
+const started = Date.now();
+function start() {
+if (boot.classList.contains("off")) return;
+boot.classList.add("off"); document.body.classList.remove("locked");
+beep(220, 0.3, "triangle", 0.06);
+setTimeout(() => type(document.getElementById("first"), "…여기가 어디지?", 90), 700);
+}
+boot.addEventListener("click", start);
+window.addEventListener("keydown", e => { if (!boot.classList.contains("off")) start(); }, { once: true });
+function pad2(n) { return String(n).padStart(2, "0"); }
+function tick() {
+const d = new Date();
+document.getElementById("now").textContent = "지금 시각 " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + " · 방 안의 시계는 04:04";
+const s = Math.floor((Date.now() - started) / 1000);
+document.getElementById("stay").textContent = "머문 시간 " + Math.floor(s / 60) + ":" + pad2(s % 60);
+document.getElementById("camtime").textContent = "04:04:" + pad2(s % 60);
+}
+setInterval(tick, 1000); tick();
+document.addEventListener("visibilitychange", () => {
+document.title = document.hidden ? "…또 찾았네." : "04:04 — ROOM 404";
+});
+const prog = document.getElementById("progress"), corridor = document.getElementById("corridor");
+const doors = document.getElementById("doors"), hall = document.getElementById("hall");
+for (let i = 0; i < 14; i++) {
+doors.insertAdjacentHTML("beforeend",
+'<div class="door' + (i === 3 ? " me" : "") + '"><img src="https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/Ch2/obj_door404.png" alt="404호 문"><span>' + (i === 3 ? "내 방" : "404") + "</span></div>");
+}
+function onScroll() {
+const max = document.documentElement.scrollHeight - innerHeight;
+prog.style.width = (scrollY / max * 100) + "%";
+corridor.style.transform = "translateY(" + Math.round(scrollY * 0.15 / 4) * 4 + "px)";
+const r = hall.getBoundingClientRect();
+const p = (innerHeight - r.top) / (innerHeight + r.height);
+doors.style.transform = "translateX(" + Math.round((40 - p * 900) / 4) * 4 + "px)";
+}
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+const ticks = [...document.querySelectorAll(".ticks a")];
+const secIO = new IntersectionObserver(es => es.forEach(en => {
+if (en.isIntersecting) ticks.forEach(t => t.classList.toggle("on", t.getAttribute("href") === "#" + en.target.id));
+}), { threshold: 0.5 });
+document.querySelectorAll("section").forEach(s => secIO.observe(s));
+const riseIO = new IntersectionObserver(es => es.forEach(en => {
+if (en.isIntersecting) { en.target.classList.add("in"); riseIO.unobserve(en.target); }
+}), { threshold: 0.2 });
+document.querySelectorAll(".rise").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 0.08 + "s"; riseIO.observe(el); });
+const walls = [
+{ name: "침대", img: "https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/wall_bed.png", who: "알람시계", text: "04:04. 시계가 멈춰 있다." },
+{ name: "창문", img: "https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/wall_window.png", who: "나", text: "두꺼운 커튼이다." },
+{ name: "출입문", img: "https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/wall_door.png", who: "나", text: "잠겨 있다." },
+{ name: "거울/책상", img: "https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/wall_mirror.png", who: "메모", text: "거울은 거짓말하지 않는다." }
+];
+let w = 0, curtainOpen = 0;
+const thumbs = document.getElementById("walls"), curtains = document.getElementById("curtains");
+walls.forEach((d, i) => {
+const b = document.createElement("button");
+b.innerHTML = '<img src="' + d.img + '" alt="' + d.name + '">';
+b.onclick = () => { w = i; showWall(); };
+thumbs.appendChild(b);
+});
+function setCurtain(v) {
+curtainOpen = Math.max(0, Math.min(1, v));
+curtains.querySelector(".cl").style.transform = "scaleX(" + (1 - curtainOpen * 0.75) + ")";
+curtains.querySelector(".cr").style.transform = "scaleX(" + (1 - curtainOpen * 0.75) + ")";
+}
+function showWall() {
+const d = walls[w];
+document.getElementById("wallImg").src = d.img;
+document.getElementById("wallImg").alt = "방 404의 " + d.name + " 쪽 벽";
+document.getElementById("wallWho").textContent = d.who;
+[...thumbs.children].forEach((b, i) => b.classList.toggle("on", i === w));
+const isWin = w === 1;
+curtains.style.display = isWin ? "block" : "none";
+if (isWin) setCurtain(0);
+document.getElementById("wallHint").textContent = isWin
+? "커튼을 옆으로 끌어서 열어 보세요."
+: "◀ ▶ 를 누르거나 키보드 ← → 로 방을 돌아보세요.";
+type(document.getElementById("wallText"), d.text);
+beep(330, 0.06, "triangle");
+}
+document.getElementById("prev").onclick = () => { w = (w + 3) % 4; showWall(); };
+document.getElementById("next").onclick = () => { w = (w + 1) % 4; showWall(); };
+addEventListener("keydown", e => {
+const r = document.getElementById("room").getBoundingClientRect();
+if (r.top > innerHeight / 2 || r.bottom < innerHeight / 2) return;
+if (e.key === "ArrowRight") { w = (w + 1) % 4; showWall(); }
+if (e.key === "ArrowLeft") { w = (w + 3) % 4; showWall(); }
+});
+let cx = null, c0 = 0;
+curtains.addEventListener("pointerdown", e => { cx = e.clientX; c0 = curtainOpen; curtains.setPointerCapture(e.pointerId); });
+curtains.addEventListener("pointermove", e => {
+if (cx === null) return;
+setCurtain(c0 + Math.abs(e.clientX - cx) / (curtains.clientWidth * 0.4));
+});
+curtains.addEventListener("pointerup", () => {
+cx = null;
+if (curtainOpen > 0.6) { setCurtain(1); beep(180, 0.15, "sawtooth", 0.03); type(document.getElementById("wallText"), "…? 창문인데 밖이 없다."); }
+else setCurtain(0);
+});
+let sx = null; const view = document.getElementById("roomView");
+view.addEventListener("touchstart", e => { if (!e.target.closest(".curtains")) sx = e.touches[0].clientX; }, { passive: true });
+view.addEventListener("touchend", e => {
+if (sx === null) return; const dx = e.changedTouches[0].clientX - sx;
+if (Math.abs(dx) > 40) { w = (w + (dx < 0 ? 1 : 3)) % 4; showWall(); } sx = null;
+});
+showWall();
+const box = document.getElementById("mirrorBox"), glow = document.getElementById("glow"), torch = document.getElementById("torch");
+const meter = document.getElementById("meter"), mirrorText = document.getElementById("mirrorText");
+let holding = false, held = 0, lastT = 0, revealed = false;
+function pos(e) {
+const r = box.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+box.style.setProperty("--x", x + "px"); box.style.setProperty("--y", y + "px");
+glow.style.left = x + "px"; glow.style.top = y + "px";
+torch.style.left = x + "px"; torch.style.top = y + "px";
+}
+box.addEventListener("pointermove", pos);
+box.addEventListener("pointerdown", e => {
+if (revealed) return;
+holding = true; box.classList.add("lit"); pos(e); box.setPointerCapture(e.pointerId);
+lastT = performance.now(); requestAnimationFrame(hold); beep(1200, 0.04);
+});
+const stop = () => {
+if (!holding) return; holding = false; box.classList.remove("lit");
+if (!revealed && held < 1.5) { held = 0; meter.style.width = "0"; type(mirrorText, "특별한 건 보이지 않는다."); }
+};
+box.addEventListener("pointerup", stop); box.addEventListener("pointercancel", stop);
+function hold(t) {
+if (!holding || revealed) return;
+held += (t - lastT) / 1000; lastT = t;
+const p = Math.min(held / 1.5, 1);
+const step = Math.ceil(p * 4) / 4;
+meter.style.width = step * 100 + "%";
+box.style.setProperty("--r", 30 + step * 60 + "px");
+if (p >= 1) {
+revealed = true; box.classList.add("done"); box.classList.remove("lit");
+beep(160, 0.4, "sawtooth", 0.05);
+type(mirrorText, "…THE CLOCK LIES. 시계가 거짓말을 한다?");
+return;
+}
+requestAnimationFrame(hold);
+}
+const lcd = document.getElementById("lcd"), msg = document.getElementById("padMsg"), clock = document.getElementById("clock");
+const noise = document.getElementById("noise");
+let code = "";
+const keyBtns = {};
+["1","2","3","4","5","6","7","8","9","C","0","OK"].forEach((k, i) => {
+const b = document.createElement("button"); b.textContent = k; b.onclick = () => press(k);
+keyBtns[k] = b; document.getElementById("keys").appendChild(b);
+});
+function show() { lcd.classList.remove("err"); lcd.textContent = (code + "____").slice(0, 4); }
+function press(k) {
+const b = keyBtns[k]; b.classList.add("hit"); setTimeout(() => b.classList.remove("hit"), 100);
+if (k === "C") { code = ""; msg.textContent = ""; show(); beep(440); return; }
+if (k === "OK") {
+if (code.length < 4) { msg.textContent = "네 자리를 입력하세요."; beep(200, 0.1); return; }
+lcd.classList.add("err");
+if (code === "0404") {
+lcd.textContent = "ERROR"; msg.textContent = "화면이 지지직거린다…";
+noise.classList.remove("on"); void noise.offsetWidth; noise.classList.add("on");
+clock.classList.remove("glitch"); void clock.offsetWidth; clock.classList.add("glitch");
+for (let i = 0; i < 6; i++) setTimeout(() => beep(80 + Math.random() * 400, 0.06, "sawtooth", 0.05), i * 60);
+} else {
+lcd.textContent = "----"; msg.textContent = "열리지 않는다. 단서는 방 안에 있다.";
+beep(150, 0.2, "square", 0.05);
+}
+code = ""; return;
+}
+if (code.length < 4) { code += k; msg.textContent = ""; show(); beep(1000 + Number(k) * 40, 0.05); }
+}
+show();
+addEventListener("keydown", e => {
+const r = document.getElementById("keypad").getBoundingClientRect();
+if (r.top > innerHeight / 2 || r.bottom < innerHeight / 2) return;
+if (/^[0-9]$/.test(e.key)) press(e.key);
+if (e.key === "Enter") press("OK");
+if (e.key === "Backspace" || e.key === "Escape") press("C");
+});
+const phone = document.getElementById("phone"), callWho = document.getElementById("callWho"), callText = document.getElementById("callText");
+let ringTimer = null, answered = false;
+const callIO = new IntersectionObserver(es => es.forEach(en => {
+clearInterval(ringTimer);
+if (en.isIntersecting && !answered) { ringTimer = setInterval(() => { beep(1300, 0.08, "square", 0.03); setTimeout(() => beep(1300, 0.08, "square", 0.03), 120); }, 1200); }
+}), { threshold: 0.5 });
+callIO.observe(document.getElementById("call"));
+phone.onclick = () => {
+if (answered) return; answered = true; clearInterval(ringTimer);
+phone.classList.remove("ring"); document.getElementById("phoneImg").src = "https://cdn.jsdelivr.net/gh/esuvean/ROOM404@main/Assets/Game/Art/obj_phone.png";
+document.getElementById("phoneLabel").textContent = "딸깍.";
+beep(300, 0.05);
+const s = Math.floor((Date.now() - started) / 1000);
+const lines = [
+["???", "…또 찾았네."],
+["나", "누구야?"],
+["???", "이번에는 얼마나 걸렸어?"],
+["", "뚜— 뚜— 전화가 끊겼다."],
+["", "이번에는 " + Math.floor(s / 60) + "분 " + (s % 60) + "초 걸렸다."]
+];
+let i = 0;
+(function next() {
+if (i >= lines.length) return;
+callWho.textContent = lines[i][0]; type(callText, lines[i][1], 55, () => setTimeout(next, 900)); i++;
+})();
+};</script>
+</body>
+</html>
